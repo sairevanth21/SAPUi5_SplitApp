@@ -1,0 +1,191 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="splictapp.controller.View1">
+
+    <Page title="Orders">
+        <content>
+
+            <SplitApp id="splitApp" initialMaster="masterPage" initialDetail="detailPage1">
+
+                <!-- ================= MASTER ================= -->
+                <masterPages>
+
+                    <Page id="masterPage">
+
+                        <content>
+
+                            <Text text="Total Orders: {ordersCount}" class="sapUiSmallMargin" />
+                            <Text text="Cart Items: {cartModel>/cartCount}" class="sapUiSmallMargin" />
+
+                            <Toolbar class="customToolbar">
+
+                                <SearchField
+                                    id="searchField"
+                                    width="100%"
+                                    liveChange=".onSearch"
+                                    placeholder="Search by Order ID, Customer Name, or Category" />
+
+                                <Button
+                                    icon="sap-icon://filter"
+                                    type="Negative"
+                                    press=".onOpenFilter"
+                                    tooltip="Filter Orders"/>
+
+                                <Button
+                                    icon="sap-icon://cart"
+                                    text="Cart"
+                                    type="Emphasized"
+                                    press=".onOpenCart"/>
+
+                                <Button
+                                    icon="sap-icon://reset"
+                                    type="Emphasized"
+                                    press=".onClearFilter"
+                                    tooltip="Clear Filter"/>
+
+                            </Toolbar>
+
+                            <List
+                                id="orderList"
+                                mode="SingleSelectMaster"
+                                includeItemInSelection="true"
+                                items="{path: '/Orders', templateShareable: false}"
+                                selectionChange=".onOrderPress">
+
+                                <items>
+
+                                    <ObjectListItem
+                                        title="{CustomerName}"
+                                        intro="Category: {Category}"
+                                        number="{Price}"
+                                        numberUnit="EUR"
+                                        icon="{image}"
+                                        type="Active"
+                                        press=".onOrderPress">
+
+                                        <firstStatus>
+                                            <ObjectStatus
+                                                text="{Status}"
+                                                state="{= ${Status} === 'In time' ? 'Success'
+                                                         : ${Status} === 'Urgent' ? 'Error'
+                                                         : 'Warning'}"/>
+                                        </firstStatus>
+
+                                        <secondStatus>
+                                            <ObjectStatus text="Ordered: {OrderedDate} | Shipped: {ShippedDate}" />
+                                        </secondStatus>
+
+                                        <attributes>
+                                            <ObjectAttribute
+                                                text="Add to Cart"
+                                                active="true"
+                                                press=".onAddToCart"/>
+                                        </attributes>
+
+                                    </ObjectListItem>
+
+                                </items>
+
+                            </List>
+
+                        </content>
+
+                    </Page>
+
+                </masterPages>
+
+                <!-- ================= DETAIL ================= -->
+                <detailPages>
+
+                    <Page id="detailPage1" title="Computer Details">
+                        <VBox class="sapUiMediumMargin">
+
+                            <Image src="{detailModel>/image}" width="200px"/>
+
+                            <ObjectHeader
+                                title="Order ID: {detailModel>/OrderID}"
+                                intro="Customer: {detailModel>/CustomerName}"
+                                number="{detailModel>/Price}"
+                                numberUnit="EUR" />
+
+                        </VBox>
+                    </Page>
+
+                    <Page id="detailPage2" title="Mobile Details">
+                        <VBox class="sapUiMediumMargin">
+                            <Image src="{detailModel>/image}" width="200px"/>
+                            <ObjectHeader
+                                title="Order ID: {detailModel>/OrderID}"
+                                intro="Customer: {detailModel>/CustomerName}"
+                                number="{detailModel>/Price}"
+                                numberUnit="EUR" />
+                        </VBox>
+                    </Page>
+
+                    <Page id="detailPage3" title="Music System Details">
+                        <VBox class="sapUiMediumMargin">
+                            <Image src="{detailModel>/image}" width="200px"/>
+                            <ObjectHeader
+                                title="Order ID: {detailModel>/OrderID}"
+                                intro="Customer: {detailModel>/CustomerName}"
+                                number="{detailModel>/Price}"
+                                numberUnit="EUR" />
+                        </VBox>
+                    </Page>
+
+                    <!-- CART PAGE -->
+                    <Page id="cartPage" title="My Cart">
+
+                        <VBox class="sapUiMediumMargin">
+
+                            <Title text="Cart Items"/>
+
+                            <List items="{cartModel>/cartItems}">
+
+                                <items>
+
+                                    <CustomListItem>
+
+                                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+
+                                            <HBox alignItems="Center">
+
+                                                <Image
+                                                    src="{cartModel>image}"
+                                                    width="50px"
+                                                    height="50px"/>
+
+                                                <VBox>
+                                                    <Text text="{cartModel>CustomerName}" />
+                                                    <Text text="{cartModel>Category}" />
+                                                    <Text text="{cartModel>Price} " />
+                                                </VBox>
+
+                                            </HBox>
+
+                                            <Button
+                                                icon="sap-icon://delete"
+                                                type="Reject"
+                                                press=".onRemoveCartItem"/>
+
+                                        </HBox>
+
+                                    </CustomListItem>
+
+                                </items>
+
+                            </List>
+
+                        </VBox>
+
+                    </Page>
+
+                </detailPages>
+
+            </SplitApp>
+
+        </content>
+    </Page>
+
+</mvc:View>

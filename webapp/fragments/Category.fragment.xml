@@ -1,0 +1,9 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <SelectDialog
+        title="Select Category"
+        items="{/Orders}"
+        confirm=".onCategorySelect">
+
+        <StandardListItem title="{Category}" />
+    </SelectDialog>
+</core:FragmentDefinition>
